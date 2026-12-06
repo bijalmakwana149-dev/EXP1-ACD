@@ -1,0 +1,131 @@
+EXPERIMENT 1: CONSTRUCTION OF AN EQUIVALENT NFA FROM A REGULAR EXPRESSION USING JFLAP
+==========================================================================================
+
+1. AIM
+------
+To construct an equivalent Nondeterministic Finite Automaton (NFA) from a given
+Regular Expression using JFLAP and test the accepted and rejected strings.
+
+2. PROBLEM STATEMENT
+--------------------
+Construct an NFA for password validation with the following conditions:
+
+- The password must start with an English alphabet letter (A-Z or a-z).
+- The middle may contain zero or more English letters or digits (0-9).
+- The password must end with a digit (0-9).
+
+3. REGULAR EXPRESSION
+---------------------
+Conceptual form:
+    [A-Za-z][A-Za-z0-9]*[0-9]
+
+JFLAP expression:
+(Character classes such as [A-Za-z] are not used in the JFLAP expression.
+Use + for union and * for Kleene star.)
+
+COPY THE COMPLETE EXPRESSION BELOW INTO JFLAP:
+
+(A+B+C+D+E+F+G+H+I+J+K+L+M+N+O+P+Q+R+S+T+U+V+W+X+Y+Z+a+b+c+d+e+f+g+h+i+j+k+l+m+n+o+p+q+r+s+t+u+v+w+x+y+z)(A+B+C+D+E+F+G+H+I+J+K+L+M+N+O+P+Q+R+S+T+U+V+W+X+Y+Z+a+b+c+d+e+f+g+h+i+j+k+l+m+n+o+p+q+r+s+t+u+v+w+x+y+z+0+1+2+3+4+5+6+7+8+9)*(0+1+2+3+4+5+6+7+8+9)
+
+4. PROCEDURE IN JFLAP
+---------------------
+
+A. Open the Regular Expression editor
+   1. Start JFLAP.
+   2. On the main menu, click "Regular Expression".
+   3. A blank Regular Expression editor will open.
+
+B. Enter the Regular Expression
+   4. Click inside the expression input area.
+   5. Copy the complete JFLAP expression given in Section 3.
+   6. Paste it into the input area.
+   7. Check that the expression is complete and that no characters are missing.
+
+C. Convert the Regular Expression into an NFA
+   8. From the top menu, click "Convert".
+   9. Select "Convert to NFA".
+  10. The conversion/resolution window will appear.
+  11. Click "Do All" to complete all conversion steps.
+  12. Wait until the conversion reports "Resolution complete".
+  13. Click "Export" to open the generated NFA in the automaton editor.
+
+D. Test the NFA using Multiple Run
+  14. In the exported automaton window, click the "Input" menu.
+  15. Select "Multiple Run".
+  16. Enter the following test strings, one per line:
+
+      A123
+      Cyber2025
+      Admin9
+      Test12345
+      123Admin
+      Password
+      @Admin1
+      9Cyber
+
+  17. Click "Run Inputs".
+  18. Check the result shown for each input against the expected results below.
+
+5. TEST CASES AND EXPECTED OUTPUT
+---------------------------------
+
+ACCEPTED STRINGS:
+  1. A123       -> Accept
+  2. Cyber2025  -> Accept
+  3. Admin9     -> Accept
+  4. Test12345  -> Accept
+
+REJECTED STRINGS:
+  5. 123Admin   -> Reject
+  6. Password   -> Reject
+  7. @Admin1    -> Reject
+  8. 9Cyber     -> Reject
+
+Reason:
+- Accepted examples start with a letter and end with a digit.
+- Rejected examples either start with a digit/special character or do not end with a digit.
+
+6. SAVE YOUR WORK
+-----------------
+  1. In the automaton editor, click "File".
+  2. Select "Save As".
+  3. Save the exported automaton as:
+
+         Experiment1_NFA.jff
+
+  4. Keep the regular expression and NFA screenshots with your practical record.
+
+7. SCREENSHOTS TO INCLUDE IN THE GIT REPOSITORY
+-----------------------------------------------
+Take and upload these screenshots:
+
+  1. Regular Expression entered in JFLAP.
+  2. Generated NFA after conversion and export.
+  3. Multiple Run window showing all test strings and their results.
+
+Suggested screenshot filenames:
+  - 01-regular-expression.png
+  - 02-generated-nfa.png
+  - 03-multiple-run-results.png
+
+8. RESULT
+---------
+The equivalent NFA was generated from the given Regular Expression using JFLAP.
+The NFA was tested using Multiple Run. It should accept A123, Cyber2025, Admin9,
+and Test12345, and reject 123Admin, Password, @Admin1, and 9Cyber.
+
+9. IMPORTANT JFLAP NOTES
+------------------------
+- In JFLAP, "+" represents union (OR).
+- Concatenation means the expressions occur one after another.
+- "*" represents Kleene star (zero or more repetitions).
+- Do not replace the explicit letter/digit unions with square-bracket character
+  classes in the JFLAP expression.
+- If every test string is rejected, first confirm that you exported the NFA
+  after clicking "Do All", and that Multiple Run is being opened from the
+  exported automaton window. Check the generated NFA and final state before
+  rebuilding the expression.
+- The generated NFA may have more states than a hand-drawn conceptual NFA;
+  the conversion procedure can produce a larger equivalent automaton.
+
+END OF EXPERIMENT 1
