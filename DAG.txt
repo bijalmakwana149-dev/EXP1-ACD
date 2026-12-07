@@ -1,0 +1,25 @@
+
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char exp1[] = "b + c";
+    char exp2[] = "b + c";
+
+    printf("Input Expressions:\n");
+    printf("a = b + c\n");
+    printf("d = b + c\n");
+    printf("e = a * d\n\n");
+
+    if (strcmp(exp1, exp2) == 0) {
+        printf("Common Sub-expression Found: b + c\n\n");
+
+        printf("Optimized Intermediate Code:\n");
+        printf("t1 = b + c\n");
+        printf("a = t1\n");
+        printf("d = t1\n");
+        printf("e = a * d\n");
+    }
+
+    return 0;
+}
