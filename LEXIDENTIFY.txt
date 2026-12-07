@@ -1,0 +1,95 @@
+Step 1: Open an online Flex compiler
+Use OnlineGDB Lex Compiler.
+1. Open the website.
+2. Select Lex/Flex if required.
+3. Create or open the Lex source file.
+4. Clear the existing code.
+Step 2: Copy and paste this Lex program
+
+%{
+#include <stdio.h>
+%}
+
+%%
+"int"|"float"|"char"|"if"|"else"|"while"|"return" {
+    printf("%s : KEYWORD\n", yytext);
+}
+
+[a-zA-Z_][a-zA-Z0-9_]* {
+    printf("%s : IDENTIFIER\n", yytext);
+}
+
+[0-9]+(\.[0-9]+)? {
+    printf("%s : LITERAL\n", yytext);
+}
+
+"=="|"!="|"<="|">="|"="|"+"|"-"|"*"|"/"|"<"|">" {
+    printf("%s : OPERATOR\n", yytext);
+}
+
+[;,(){}] {
+    printf("%s : DELIMITER\n", yytext);
+}
+
+\"[^\"]*\"|\'[^\']*\' {
+    printf("%s : LITERAL\n", yytext);
+}
+
+"//".*    ;
+"/*"([^*]|\*+[^*/])*\*+"/"  ;
+
+[ \t\n]+  ;
+
+. {
+    printf("%s : SPECIAL SYMBOL\n", yytext);
+}
+%%
+
+int main() {
+    printf("Enter source code (Ctrl+D to finish):\n");
+    yylex();
+    return 0;
+}
+
+int yywrap() {
+    return 1;
+}
+
+
+
+Step 3: Compile and run
+1. Click Run.
+2. Enter this sample source code:
+int a = 10;
+float b = 20.5;
+if (a < b) {
+    a = a + 5;
+}
+
+
+3. Finish input using Ctrl+D if required by the compiler.
+Step 4: Expected output
+int : KEYWORD
+a : IDENTIFIER
+= : OPERATOR
+10 : LITERAL
+; : DELIMITER
+float : KEYWORD
+b : IDENTIFIER
+= : OPERATOR
+20.5 : LITERAL
+; : DELIMITER
+if : KEYWORD
+( : DELIMITER
+a : IDENTIFIER
+< : OPERATOR
+b : IDENTIFIER
+) : DELIMITER
+{ : DELIMITER
+a : IDENTIFIER
+= : OPERATOR
+a : IDENTIFIER
++ : OPERATOR
+5 : LITERAL
+; : DELIMITER
+} : DELIMITER
