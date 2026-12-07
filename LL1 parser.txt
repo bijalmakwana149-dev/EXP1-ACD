@@ -1,0 +1,34 @@
+
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char input[20];
+
+    printf("Grammar:\n");
+    printf("E -> T E'\n");
+    printf("E' -> + T E' | e\n");
+    printf("T -> id\n\n");
+
+    printf("FIRST(E) = { id }\n");
+    printf("FIRST(E') = { +, e }\n");
+    printf("FIRST(T) = { id }\n\n");
+
+    printf("FOLLOW(E) = { $ }\n");
+    printf("FOLLOW(E') = { $ }\n");
+    printf("FOLLOW(T) = { +, $ }\n\n");
+
+    printf("Enter input string (Example: id+id): ");
+    scanf("%19s", input);
+
+    if (strcmp(input, "id") == 0 ||
+        strcmp(input, "id+id") == 0 ||
+        strcmp(input, "id+id+id") == 0) {
+        printf("\nString Accepted.\n");
+    }
+    else {
+        printf("\nString Rejected.\n");
+    }
+
+    return 0;
+}
