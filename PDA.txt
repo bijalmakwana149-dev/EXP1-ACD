@@ -1,0 +1,69 @@
+PROCEDURE: PDA DESIGN AND SIMULATION USING JFLAP
+Step 1: Open JFLAP
+1. Open JFLAP 7.1.
+2. Select Pushdown Automaton (PDA).
+3. A blank workspace will appear.
+Step 2: Create States
+1. Select the State Creator tool.
+2. Create three states: q0, q1 and q2.
+3. Right-click q0 and select Initial.
+4. Right-click q2 and select Final.
+Step 3: Create First Transition (q0 to q0)
+1. Select Transition Creator.
+2. Click q0 and then q0.
+3. Enter:
+   - Input: a
+   - Pop: Z
+   - Push: AZ
+4. Click OK.
+Step 4: Create Second Transition (q0 to q0)
+1. Create another self-loop on q0.
+2. Enter:
+   - Input: a
+   - Pop: A
+   - Push: AA
+3. Click OK.
+Step 5: Create Third Transition (q0 to q1)
+1. Draw an arrow from q0 to q1.
+2. Enter:
+   - Input: b
+   - Pop: A
+   - Push: Empty
+3. Click OK.
+Step 6: Create Fourth Transition (q1 to q1)
+1. Create a self-loop on q1.
+2. Enter:
+   - Input: b
+   - Pop: A
+   - Push: Empty
+3. Click OK.
+Step 7: Create Fifth Transition (q1 to q2)
+1. Draw an arrow from q1 to q2.
+2. Enter:
+   - Input: Empty (λ)
+   - Pop: Z (uppercase)
+   - Push: Empty (λ)
+3. Click OK.
+Step 8: Verify Transitions
+
+Step 9: Test the PDA
+1. Click Input.
+2. Select Fast Run.
+3. Select Accept by Final State.
+4. Enter ab.
+5. Click OK.
+6. Verify that the result is Accepted.
+Step 10: Multiple Run
+1. Click Input.
+2. Select Multiple Run.
+3. Enter these strings:
+Step 12: Save the File
+1. Click File.
+2. Select Save As.
+3. Enter filename: PDA_anbn.jff
+4. Select the destination folder.
+5. Click Save.
+Step 13: Take Screenshots
+1. Capture the completed PDA diagram.
+2. Capture the Multiple Run results.
+3. Attach both screenshots to your practical journal.
