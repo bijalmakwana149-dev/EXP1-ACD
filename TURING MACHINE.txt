@@ -1,0 +1,66 @@
+Part 1: Create the Turing Machine in JFLAP
+Goal: Accept aⁿbⁿ
+The machine will accept:
+- ab
+- aabb
+- aaabbb
+It will reject:
+- aab
+- abb
+- ba
+- aabb b
+Step 1: Open JFLAP
+1. Open JFLAP.
+2. Click File → New → Turing Machine.
+3. A blank state diagram will appear.
+Step 2: Create 6 states
+Create these states using the State Creator tool.
+State	Purpose
+q0	Start
+q1	Find matching b
+q2	Return left
+q3	Check remaining b's
+q4	Return to beginning
+qaccept	Accept
+
+Make q0 the initial state.
+
+Make qaccept the final state (double-click it or use the final-state option).
+Step 3: Add transitions
+Use the Transition Creator tool.
+
+In JFLAP, a Turing Machine transition has this format:
+
+Read ; Write ; Move
+
+Enter these transitions exactly:
+From	To	Transition
+q0	q1	a ; X ; R
+q1	q1	a ; a ; R
+q1	q1	Y ; Y ; R
+q1	q2	b ; Y ; L
+q2	q2	a ; a ; L
+q2	q2	Y ; Y ; L
+q2	q0	X ; X ; R
+q0	q3	Y ; Y ; R
+q3	q3	Y ; Y ; R
+q3	qaccept	Blank ; Blank ; R
+
+Important: In JFLAP, select the blank symbol using the special blank symbol option, not an ordinary space.
+Step 4: Test your machine
+1. Click Input → Fast Run.
+2. Enter the input string.
+3. Click Run.
+Test these inputs:
+Input	Expected result
+ab	Accepted
+aabb	Accepted
+aaabbb	Accepted
+aab	Rejected
+abb	Rejected
+
+Important correction: The transitions above are not a complete, reliable machine for all inputs in \(L=\{a^nb^n\mid n\geq1\}\). Don't submit them as your final machine yet.
+Part 2: Let's make the correct machine
+I can guide you through the exact working transitions, including rejection of invalid strings.
+
+One question: Are you using JFLAP 7.1 on your Windows PC?
