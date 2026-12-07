@@ -1,0 +1,65 @@
+Step 1: Open JFLAP
+1. Open JFLAP.
+2. Click File → New → Finite Automaton.
+3. A blank workspace will appear.
+Step 2: Create States
+1. Select the State Creator tool.
+2. Create three states:
+   - q0
+   - q1
+   - q2
+3. Right-click q0 → Initial.
+4. Right-click q2 → Final.
+Step 3: Add Transitions
+Select the Transition Creator tool and create these transitions:
+From	To	Input
+q0	q1	S
+q1	q2	[0-9]
+q2	q2	[0-9]
+
+Enter the transitions exactly as provided by your experiment instructions.
+Important
+If JFLAP does not recognize [0-9] as a digit range, create separate transitions for digits 0,1,2,3,4,5,6,7,8,9 instead.
+Step 4: Test Input Strings
+1. Click Input → Fast Run.
+2. Enter the following strings one by one.
+3. Click Run after entering each string.
+Input	Expected Result
+S123	Accepted
+S9	Accepted
+S	Rejected
+SA12	Rejected
+
+Step 5: Convert FA to Regular Expression
+1. Click Convert.
+2. Select Convert FA to Regular Expression.
+3. JFLAP will open the State Elimination process.
+4. Follow the instructions displayed by JFLAP.
+5. Eliminate the intermediate states as guided.
+6. Continue until the equivalent Regular Expression is displayed.
+Step 6: Note the Regular Expression
+FINAL REGULAR EXPRESSION
+S[0-9]+
+This represents S followed by one or more digits.
+
+Equivalent expression:
+
+S[0-9][0-9]*
+
+Both expressions represent the same language.
+Step 7: Verify the Result
+Check that:
+- S123 is accepted.
+- S9 is accepted.
+- S is rejected.
+- SA12 is rejected.
+The Finite Automaton and Regular Expression should recognize the same language.
+Step 8: Save Your Practical
+1. Click File → Save As.
+2. Enter the filename Experiment_2.
+3. Save the file.
+4. Take screenshots of:
+   - Finite Automaton diagram.
+   - Accepted input.
+   - Rejected input.
+   - Regular Expression conversion.
